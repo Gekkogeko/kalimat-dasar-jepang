@@ -1,0 +1,381 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Kalimat Dasar Jepang</title>
+<meta name="claude:search" content="Modul belajar bahasa Jepang interaktif untuk pemula tentang pola kalimat N1 wa N2 desu. Ada audio suara Jepang, diagram bagian kalimat berwarna, kartu kosakata profesi, penyusun kalimat, dan kuis pilihan ganda dengan skor. Berbahasa Indonesia, cocok untuk level N5 atau Minna no Nihongo bab awal.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700&display=swap">
+<style>
+/* Layout: satu kolom sempit, tiap bagian pelajaran berupa blok bertajuk; warna menandai peran kata (N1, partikel, N2, kopula) */
+:root {
+  --bg: #f2f5fa;
+  --surface: #ffffff;
+  --surface-2: #e8edf6;
+  --ink: #15213a;
+  --muted: #55627d;
+  --line: #d3dbea;
+  --accent: #2552c7;
+  --accent-ink: #ffffff;
+  --r-n1: #1d5fd1;
+  --r-part: #d9480f;
+  --r-n2: #0b7a55;
+  --r-cop: #7a3fc4;
+  --r-n1-bg: #e3edff;
+  --r-part-bg: #ffe9dd;
+  --r-n2-bg: #dcf5ea;
+  --r-cop-bg: #efe4fb;
+  --good: #0b7a55;
+  --good-bg: #dcf5ea;
+  --bad: #b42318;
+  --bad-bg: #fde4e1;
+  --f-display: "Zen Kaku Gothic New", "Noto Sans JP", "Hiragino Sans", "Yu Gothic", system-ui, sans-serif;
+  --f-body: Inter, "Noto Sans JP", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-jp: "Noto Sans JP", "Hiragino Sans", "Yu Gothic", "Meiryo", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1626; --surface: #172138; --surface-2: #1f2b47; --ink: #e8edf8; --muted: #9aa8c6; --line: #2c3a5a;
+    --accent: #7ea2ff; --accent-ink: #0b1224;
+    --r-n1: #8db4ff; --r-part: #ff9b6b; --r-n2: #5fd4a4; --r-cop: #c9a2ff;
+    --r-n1-bg: #1c2f57; --r-part-bg: #4a2a1b; --r-n2-bg: #153e31; --r-cop-bg: #34244f;
+    --good: #5fd4a4; --good-bg: #153e31; --bad: #ff8f84; --bad-bg: #4a1f1b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1626; --surface: #172138; --surface-2: #1f2b47; --ink: #e8edf8; --muted: #9aa8c6; --line: #2c3a5a;
+  --accent: #7ea2ff; --accent-ink: #0b1224;
+  --r-n1: #8db4ff; --r-part: #ff9b6b; --r-n2: #5fd4a4; --r-cop: #c9a2ff;
+  --r-n1-bg: #1c2f57; --r-part-bg: #4a2a1b; --r-n2-bg: #153e31; --r-cop-bg: #34244f;
+  --good: #5fd4a4; --good-bg: #153e31; --bad: #ff8f84; --bad-bg: #4a1f1b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 16px; line-height: 1.6; padding-block: 8px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 720px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px; }
+.jp { font-family: var(--f-jp); }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.25; }
+h1 { font-size: clamp(2rem, 7vw, 2.8rem); letter-spacing: 0.01em; }
+h2 { font-size: 1.3rem; }
+h3 { font-size: 1.05rem; }
+p { margin: 0; }
+.eyebrow { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+header { display: flex; flex-direction: column; gap: 12px; padding-top: 12px; }
+.lead { color: var(--muted); max-width: 60ch; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.pill { display: inline-flex; align-items: center; gap: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 0.9rem; min-height: 40px; }
+button.pill { cursor: pointer; }
+button.pill[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.dot { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); flex: none; }
+.dot.ok { background: var(--good); }
+.dot.no { background: var(--bad); }
+section { display: flex; flex-direction: column; gap: 14px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.goals { margin: 0; padding-left: 1.2rem; display: flex; flex-direction: column; gap: 6px; }
+.formula { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; font-family: var(--f-jp); font-weight: 700; font-size: 1.1rem; }
+.tag { display: inline-flex; align-items: center; border-radius: 8px; padding: 4px 10px; }
+.t-n1 { background: var(--r-n1-bg); color: var(--r-n1); }
+.t-part { background: var(--r-part-bg); color: var(--r-part); }
+.t-n2 { background: var(--r-n2-bg); color: var(--r-n2); }
+.t-cop { background: var(--r-cop-bg); color: var(--r-cop); }
+.chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.chip { border: 2px solid transparent; border-radius: 12px; padding: 12px 4px; font: inherit; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 84px; justify-content: center; min-width: 0; }
+.chip .big { font-family: var(--f-jp); font-size: clamp(1.1rem, 5.2vw, 1.7rem); font-weight: 700; line-height: 1.2; overflow-wrap: anywhere; text-align: center; }
+.chip .rom { font-size: 0.75rem; opacity: 0.85; }
+.chip[aria-pressed="true"] { border-color: currentColor; box-shadow: 0 0 0 3px var(--surface-2); }
+.c-n1 { background: var(--r-n1-bg); color: var(--r-n1); }
+.c-part { background: var(--r-part-bg); color: var(--r-part); }
+.c-n2 { background: var(--r-n2-bg); color: var(--r-n2); }
+.c-cop { background: var(--r-cop-bg); color: var(--r-cop); }
+.explain { background: var(--surface-2); border-radius: 12px; padding: 14px; min-height: 92px; display: flex; flex-direction: column; gap: 4px; }
+.explain strong { font-family: var(--f-display); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; border-radius: 10px; padding: 10px 16px; min-height: 44px; font: inherit; font-weight: 600; cursor: pointer; background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
+.btn:disabled { opacity: 0.45; cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.tab { border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); border-radius: 10px; padding: 8px 14px; font: inherit; cursor: pointer; min-height: 40px; }
+.tab[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.sentence { display: flex; flex-direction: column; gap: 4px; }
+.sentence .line { font-family: var(--f-jp); font-size: 1.45rem; font-weight: 700; overflow-wrap: anywhere; }
+.sentence .tr { color: var(--muted); }
+.note { border-left: 4px solid var(--r-part); background: var(--r-part-bg); color: var(--ink); padding: 10px 14px; border-radius: 0 10px 10px 0; font-size: 0.95rem; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 10px; min-height: 120px; font: inherit; color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 4px; align-items: center; justify-content: center; text-align: center; }
+.card .kanji { font-family: var(--f-jp); font-size: 1.5rem; font-weight: 700; overflow-wrap: anywhere; }
+.card .kana { font-family: var(--f-jp); color: var(--r-n2); font-weight: 500; }
+.card .hint { font-size: 0.78rem; color: var(--muted); }
+.card .back { font-weight: 600; }
+.pool, .answer { display: flex; flex-wrap: wrap; gap: 8px; min-height: 56px; padding: 8px; border-radius: 12px; }
+.answer { border: 2px dashed var(--line); background: var(--surface-2); align-items: center; }
+.token { font-family: var(--f-jp); font-weight: 700; font-size: 1.1rem; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 10px; padding: 8px 14px; min-height: 44px; cursor: pointer; }
+.result { padding: 10px 14px; border-radius: 10px; font-weight: 600; }
+.result.good { background: var(--good-bg); color: var(--good); }
+.result.bad { background: var(--bad-bg); color: var(--bad); }
+.bar { height: 8px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.3s; }
+.q { font-size: 1.15rem; font-weight: 600; }
+.q .jp { font-size: 1.3rem; }
+.opts { display: grid; gap: 8px; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 12px 14px; font: inherit; min-height: 48px; cursor: pointer; overflow-wrap: anywhere; }
+.opt.right { background: var(--good-bg); border-color: var(--good); color: var(--good); }
+.opt.wrong { background: var(--bad-bg); border-color: var(--bad); color: var(--bad); }
+.opt:disabled { cursor: default; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.score { font-family: var(--f-display); font-size: 2rem; }
+footer { color: var(--muted); font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Nihongo dasar · level pemula (N5)</span>
+    <h1 class="jp">N1 は N2 です</h1>
+    <p class="lead">Pola kalimat pertama dalam bahasa Jepang: cara mengatakan "A adalah B". Klik bagian kalimat, dengarkan pengucapannya, lalu uji diri lewat latihan.</p>
+    <div class="toolbar">
+      <span class="pill" id="voiceStatus"><span class="dot" id="voiceDot"></span><span id="voiceText">Memeriksa suara…</span></span>
+      <button class="pill" id="slowBtn" type="button" aria-pressed="false">Putar pelan</button>
+      <button class="pill" id="romBtn" type="button" aria-pressed="true">Tampilkan romaji</button>
+    </div>
+  </header>
+
+  <section>
+    <h2>Tujuan belajar</h2>
+    <div class="panel">
+      <ol class="goals">
+        <li>Menyusun kalimat perkenalan dengan pola N1 は N2 です.</li>
+        <li>Mengubahnya menjadi bentuk negatif (じゃありません) dan tanya (ですか).</li>
+        <li>Mengenali 6 kosakata profesi dan kebangsaan beserta bunyinya.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2>1. Bagian-bagian kalimat</h2>
+    <div class="panel">
+      <div class="formula" aria-label="Rumus pola kalimat">
+        <span class="tag t-n1">N1</span><span class="tag t-part">は</span><span class="tag t-n2">N2</span><span class="tag t-cop">です</span>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="explain" id="explain" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="playAll" type="button">▶ Dengarkan kalimat utuh</button><span class="sentence"><span class="tr">Saya adalah mahasiswa.</span></span></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>2. Tiga bentuk kalimat</h2>
+    <div class="panel">
+      <div class="tabs" role="tablist" id="tabs"></div>
+      <div class="sentence" id="formBox" aria-live="polite"></div>
+      <div class="row"><button class="btn" id="formPlay" type="button">▶ Dengarkan</button></div>
+      <div class="note" id="formNote"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>3. Kosakata profesi dan kebangsaan</h2>
+    <p class="lead">Ketuk kartu untuk mendengar bunyinya. Ketuk lagi untuk melihat artinya.</p>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <section>
+    <h2>4. Susun kalimat</h2>
+    <div class="panel">
+      <p id="buildPrompt" class="q"></p>
+      <div class="answer" id="answer" aria-label="Jawaban kamu"></div>
+      <div class="pool" id="pool" aria-label="Pilihan kata"></div>
+      <div class="row">
+        <button class="btn" id="buildCheck" type="button">Periksa</button>
+        <button class="btn ghost" id="buildNext" type="button">Soal berikutnya</button>
+      </div>
+      <div id="buildResult" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section>
+    <h2>5. Kuis</h2>
+    <div class="panel" id="quiz">
+      <div class="bar"><i id="qbar"></i></div>
+      <div id="qbody"></div>
+    </div>
+  </section>
+
+  <footer>
+    Contoh kalimat disusun ulang untuk modul ini dengan mengacu pada pola yang lazim di buku ajar pemula seperti Minna no Nihongo I. Audio memakai suara sintetis bahasa Jepang bawaan perangkat, jadi kualitasnya bergantung pada perangkat.
+  </footer>
+</div>
+
+<script>
+(function () {
+  var slow = false, showRom = true, voice = null;
+  var synth = ('speechSynthesis' in window) ? window.speechSynthesis : null;
+
+  function refreshVoice() {
+    var dot = document.getElementById('voiceDot'), txt = document.getElementById('voiceText');
+    if (!synth) { dot.className = 'dot no'; txt.textContent = 'Audio tidak didukung di perangkat ini'; return; }
+    var vs = synth.getVoices() || [];
+    voice = null;
+    for (var i = 0; i < vs.length; i++) { if (/^ja/i.test(vs[i].lang)) { voice = vs[i]; break; } }
+    if (voice) { dot.className = 'dot ok'; txt.textContent = 'Suara Jepang siap'; }
+    else { dot.className = 'dot no'; txt.textContent = 'Suara Jepang belum terdeteksi'; }
+  }
+  if (synth) { refreshVoice(); if (synth.addEventListener) synth.addEventListener('voiceschanged', refreshVoice); setTimeout(refreshVoice, 800); }
+
+  function say(text) {
+    if (!synth) return;
+    try {
+      synth.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      u.lang = 'ja-JP';
+      if (voice) u.voice = voice;
+      u.rate = slow ? 0.65 : 0.95;
+      synth.speak(u);
+    } catch (e) {}
+  }
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  $('slowBtn').addEventListener('click', function () { slow = !slow; this.setAttribute('aria-pressed', slow); });
+  $('romBtn').addEventListener('click', function () {
+    showRom = !showRom; this.setAttribute('aria-pressed', showRom);
+    document.querySelectorAll('.rom').forEach(function (n) { n.style.display = showRom ? '' : 'none'; });
+    renderForm();
+  });
+
+  /* ---------- 1. Anatomi kalimat ---------- */
+  var parts = [
+    { jp: 'わたし', rom: 'watashi', cls: 'n1', say: 'わたし', name: 'N1 · kata benda (topik)', body: '"Saya". Ini hal yang sedang dibicarakan. Bisa diganti nama orang, misalnya たなかさん.' },
+    { jp: 'は', rom: 'wa', cls: 'part', say: 'わ', name: 'Partikel は', body: 'Menandai topik kalimat. Ditulis は (ha) tetapi dibaca "wa" saat menjadi partikel.' },
+    { jp: 'がくせい', rom: 'gakusei', cls: 'n2', say: 'がくせい', name: 'N2 · kata benda (penjelasan)', body: '"Mahasiswa". Ini keterangan tentang topik: siapa atau apa N1 itu.' },
+    { jp: 'です', rom: 'desu', cls: 'cop', say: 'です', name: 'です · kopula sopan', body: 'Seperti "adalah" dan menandai gaya sopan. Huruf "u" di akhir hampir tidak terdengar: "des".' }
+  ];
+  var chipsEl = $('chips');
+  parts.forEach(function (p, i) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'chip c-' + p.cls; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = '<span class="big">' + esc(p.jp) + '</span><span class="rom">' + esc(p.rom) + '</span>';
+    b.addEventListener('click', function () { selectPart(i); });
+    chipsEl.appendChild(b);
+  });
+  function selectPart(i) {
+    var p = parts[i];
+    chipsEl.querySelectorAll('.chip').forEach(function (c, k) { c.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+    $('explain').innerHTML = '<strong>' + esc(p.name) + '</strong><span>' + esc(p.body) + '</span>';
+    say(p.say);
+  }
+  $('explain').innerHTML = '<strong>Ketuk salah satu kotak di atas</strong><span>Kamu akan mendengar bunyinya dan melihat perannya dalam kalimat.</span>';
+  $('playAll').addEventListener('click', function () { say('わたしは がくせいです。'); });
+
+  /* ---------- 2. Tiga bentuk ---------- */
+  var forms = [
+    { key: 'Positif', jp: 'わたしは がくせいです。', rom: 'Watashi wa gakusei desu.', tr: 'Saya adalah mahasiswa.', note: 'Bentuk dasar: N1 は N2 です.' },
+    { key: 'Negatif', jp: 'わたしは がくせいじゃありません。', rom: 'Watashi wa gakusei ja arimasen.', tr: 'Saya bukan mahasiswa.', note: 'Ganti です dengan じゃありません. Dalam situasi resmi dipakai ではありません.' },
+    { key: 'Tanya', jp: 'あなたは がくせいですか。', rom: 'Anata wa gakusei desu ka.', tr: 'Apakah Anda mahasiswa?', note: 'Tambahkan か di akhir. Tidak perlu tanda tanya, dan intonasi naik di ujung.' }
+  ];
+  var cur = 0, tabsEl = $('tabs');
+  forms.forEach(function (f, i) {
+    var t = document.createElement('button');
+    t.type = 'button'; t.className = 'tab'; t.setAttribute('role', 'tab'); t.textContent = f.key;
+    t.addEventListener('click', function () { cur = i; renderForm(); say(forms[i].jp); });
+    tabsEl.appendChild(t);
+  });
+  function renderForm() {
+    var f = forms[cur];
+    tabsEl.querySelectorAll('.tab').forEach(function (t, i) { t.setAttribute('aria-selected', i === cur ? 'true' : 'false'); });
+    $('formBox').innerHTML = '<span class="line">' + esc(f.jp) + '</span>' + (showRom ? '<span class="tr rom">' + esc(f.rom) + '</span>' : '') + '<span class="tr">' + esc(f.tr) + '</span>';
+    $('formNote').textContent = f.note;
+  }
+  $('formPlay').addEventListener('click', function () { say(forms[cur].jp); });
+  renderForm();
+
+  /* ---------- 3. Kosakata ---------- */
+  var vocab = [
+    { jp: '学生', kana: 'がくせい', rom: 'gakusei', id: 'mahasiswa, pelajar' },
+    { jp: '先生', kana: 'せんせい', rom: 'sensei', id: 'guru, dosen' },
+    { jp: '会社員', kana: 'かいしゃいん', rom: 'kaishain', id: 'karyawan perusahaan' },
+    { jp: '医者', kana: 'いしゃ', rom: 'isha', id: 'dokter' },
+    { jp: '日本人', kana: 'にほんじん', rom: 'Nihonjin', id: 'orang Jepang' },
+    { jp: 'インドネシア人', kana: 'インドネシアじん', rom: 'Indoneshia-jin', id: 'orang Indonesia' }
+  ];
+  var cardsEl = $('cards');
+  vocab.forEach(function (v) {
+    var c = document.createElement('button'); c.type = 'button'; c.className = 'card'; var flipped = false;
+    function front() { c.innerHTML = '<span class="kanji">' + esc(v.jp) + '</span><span class="kana">' + esc(v.kana) + '</span>' + (showRom ? '<span class="hint rom">' + esc(v.rom) + '</span>' : '') + '<span class="hint">ketuk: dengar</span>'; }
+    function back() { c.innerHTML = '<span class="back">' + esc(v.id) + '</span><span class="hint">ketuk: kembali</span>'; }
+    front();
+    c.addEventListener('click', function () { if (!flipped) { say(v.kana); } flipped = !flipped; flipped ? back() : front(); });
+    cardsEl.appendChild(c);
+  });
+
+  /* ---------- 4. Susun kalimat ---------- */
+  var builds = [
+    { id: 'Saya adalah dokter.', words: ['わたし', 'は', 'いしゃ', 'です'] },
+    { id: 'Pak Tanaka bukan guru.', words: ['たなかさん', 'は', 'せんせい', 'じゃありません'] },
+    { id: 'Apakah Anda orang Indonesia?', words: ['あなた', 'は', 'インドネシアじん', 'ですか'] }
+  ];
+  var bi = 0, ans = [], poolWords = [];
+  function shuffle(a) { var b = a.slice(), i, j, t; for (i = b.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = b[i]; b[i] = b[j]; b[j] = t; } return b; }
+  function startBuild() {
+    var b = builds[bi]; ans = [];
+    do { poolWords = shuffle(b.words); } while (poolWords.join('') === b.words.join(''));
+    $('buildPrompt').textContent = 'Susun: "' + b.id + '"';
+    $('buildResult').innerHTML = '';
+    drawBuild();
+  }
+  function tok(w, fn) { var t = document.createElement('button'); t.type = 'button'; t.className = 'token'; t.textContent = w; t.addEventListener('click', fn); return t; }
+  function drawBuild() {
+    var a = $('answer'), p = $('pool'); a.innerHTML = ''; p.innerHTML = '';
+    if (!ans.length) { var h = document.createElement('span'); h.className = 'tr'; h.style.color = 'var(--muted)'; h.textContent = 'Ketuk kata di bawah untuk menaruhnya di sini'; a.appendChild(h); }
+    ans.forEach(function (w, i) { a.appendChild(tok(w, function () { ans.splice(i, 1); poolWords.push(w); drawBuild(); })); });
+    poolWords.forEach(function (w, i) { p.appendChild(tok(w, function () { poolWords.splice(i, 1); ans.push(w); drawBuild(); })); });
+  }
+  $('buildCheck').addEventListener('click', function () {
+    var b = builds[bi], r = $('buildResult');
+    if (ans.length < b.words.length) { r.innerHTML = '<div class="result bad">Lengkapi dulu semua kata.</div>'; return; }
+    if (ans.join('|') === b.words.join('|')) { r.innerHTML = '<div class="result good">Benar. Dengarkan hasilnya.</div>'; say(b.words.join('') + '。'); }
+    else { r.innerHTML = '<div class="result bad">Belum tepat. Ingat urutannya: N1, は, N2, lalu です atau ですか.</div>'; }
+  });
+  $('buildNext').addEventListener('click', function () { bi = (bi + 1) % builds.length; startBuild(); });
+  startBuild();
+
+  /* ---------- 5. Kuis ---------- */
+  var qs = [
+    { q: 'わたし ＿ がくせいです。', jp: true, opts: ['は', 'を', 'に', 'で'], a: 0, why: 'は menandai topik kalimat.' },
+    { q: 'Partikel は pada kalimat dibaca…', opts: ['wa', 'ha', 'ba', 'pa'], a: 0, why: 'Sebagai partikel topik, は dibaca "wa".' },
+    { q: 'Bentuk negatif dari いしゃです adalah…', jp: true, opts: ['いしゃじゃありません', 'いしゃですません', 'いしゃくないです', 'いしゃません'], a: 0, why: 'です berubah menjadi じゃありません.' },
+    { q: 'Cara bertanya "Apakah Anda mahasiswa?"', opts: ['あなたは がくせいですか', 'あなたは がくせいですが', 'あなたの がくせいです', 'あなたを がくせいか'], a: 0, why: 'Tambahkan か di akhir kalimat.' },
+    { q: 'Dengarkan lalu pilih artinya.', audio: 'わたしは せんせいです。', opts: ['Saya dokter', 'Saya guru', 'Saya mahasiswa', 'Saya karyawan'], a: 1, why: 'せんせい berarti guru atau dosen.' },
+    { q: 'たなかさんは にほんじんです。 artinya…', jp: true, opts: ['Tanaka adalah orang Jepang', 'Tanaka bukan orang Jepang', 'Apakah Tanaka orang Jepang?', 'Saya orang Jepang'], a: 0, why: 'N1 は N2 です berarti "N1 adalah N2".' }
+  ];
+  var qi = 0, score = 0, locked = false;
+  function renderQ() {
+    var q = qs[qi]; locked = false;
+    $('qbar').style.width = (qi / qs.length * 100) + '%';
+    var h = '<div class="q' + '">' + (q.jp ? '<span class="jp">' + esc(q.q) + '</span>' : esc(q.q)) + '</div>';
+    if (q.audio) h += '<div class="row" style="margin:10px 0"><button class="btn" id="qaudio" type="button">▶ Putar audio</button></div>';
+    h += '<div class="opts" style="margin-top:10px">';
+    q.opts.forEach(function (o, i) { h += '<button class="opt" type="button" data-i="' + i + '">' + (q.jp || /[ぁ-んァ-ヶ]/.test(o) ? '<span class="jp">' + esc(o) + '</span>' : esc(o)) + '</button>'; });
+    h += '</div><div id="qfb" aria-live="polite" style="margin-top:12px"></div><div class="row" style="margin-top:12px"><button class="btn" id="qnext" type="button" hidden>Lanjut</button></div>';
+    $('qbody').innerHTML = h;
+    var au = $('qaudio'); if (au) au.addEventListener('click', function () { say(q.audio); });
+    $('qbody').querySelectorAll('.opt').forEach(function (b) { b.addEventListener('click', function () { answer(+b.getAttribute('data-i')); }); });
+    $('qnext').addEventListener('click', function () { qi++; qi < qs.length ? renderQ() : finish(); });
+  }
+  function answer(i) {
+    if (locked) return; locked = true;
+    var q = qs[qi], opts = $('qbody').querySelectorAll('.opt');
+    opts.forEach(function (o, k) { o.disabled = true; if (k === q.a) o.classList.add('right'); else if (k === i) o.classList.add('wrong'); });
+    var ok = i === q.a; if (ok) score++;
+    $('qfb').innerHTML = '<div class="result ' + (ok ? 'good' : 'bad') + '">' + (ok ? 'Benar. ' : 'Belum tepat. ') + esc(q.why) + '</div>';
+    var n = $('qnext'); n.hidden = false; n.textContent = qi === qs.length - 1 ? 'Lihat skor' : 'Lanjut';
+  }
+  function finish() {
+    $('qbar').style.width = '100%';
+    var msg = score === qs.length ? 'Sempurna. Kamu siap lanjut ke pola berikutnya.' : score >= 4 ? 'Bagus. Ulangi bagian yang masih meleset.' : 'Coba baca bagian 1 dan 2 lagi, lalu ulangi kuis.';
+    $('qbody').innerHTML = '<div class="score">' + score + ' / ' + qs.length + '</div><p>' + msg + '</p><div class="row" style="margin-top:12px"><button class="btn" id="qretry" type="button">Ulangi kuis</button></div>';
+    $('qretry').addEventListener('click', function () { qi = 0; score = 0; renderQ(); });
+  }
+  renderQ();
+})();
+</script>
+
+</body></html>
